@@ -28,8 +28,12 @@ services:
       API_PORT: 3001
       DATABASE_URL: ${DATABASE_URL:-postgresql://awa:change-me@postgres:5432/awa}
       REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      LOCAL_MEDIA_PATH: /app/uploads
+      MEDIA_PUBLIC_URL: ${MEDIA_PUBLIC_URL:-http://localhost:8080/uploads}
     ports:
-      - "3001:3001"
+      - "8080:3001"
+    volumes:
+      - api-uploads:/app/uploads
     depends_on:
       - postgres
       - redis
@@ -41,13 +45,14 @@ services:
     env_file:
       - ../.env
     environment:
-      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:3001}
+      API_INTERNAL_URL: http://api:3001
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8080}
     ports:
-      - "3000:3000"
+      - "8081:3000"
     depends_on:
       - api
 
 volumes:
   postgres-data:
   redis-data:
-
+  api-uploads:
