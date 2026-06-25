@@ -1,29 +1,24 @@
-# Awa
+# AWA
 
-Awa est une plateforme web de vitrine digitale pensée pour aider les commerçants à présenter leurs produits en ligne, gérer leur catalogue et entrer rapidement en contact avec les clients via WhatsApp.
+Plateforme web pour commerces, vitrine, catalogue et contact client.
 
-## Objectif
+## Base posée
 
-La première version du projet vise à fournir une expérience simple et mobile-first pour :
+- `apps/web` : frontend `Next.js`
+- `apps/api` : backend `NestJS`
+- `infra/docker-compose.yml` : dev local avec `PostgreSQL` + `Redis`
+- `infra/docker-compose.prod.yml` : socle prod
+- `.env.example` / `.env.prod.example` : variables centralisées
+- médias : `local` en dev, `Cloudflare R2` en prod
+- sécurité : `JWT`, rôles, `CORS`, secrets hors code
 
-- afficher les produits et les magasins de manière claire
-- faciliter la recherche par mot-clé, prix, catégorie et commune
-- permettre aux commerçants de gérer leur vitrine, leurs produits et leurs stocks
-- offrir à l’administration des outils de validation, de suivi et de modération
+## Démarrage
 
-## Vision produit
+- copier `.env.example` vers `.env`
+- lancer `docker compose -f infra/docker-compose.yml up --build`
 
-Le projet couvre trois espaces principaux :
+## Arborescence
 
-- **Client** : consultation du catalogue, recherche, fiche produit et accès direct au WhatsApp du commerçant
-- **Commerçant** : inscription, tableau de bord, gestion de la vitrine et des produits
-- **Administrateur** : supervision des comptes, catégories, produits et statistiques de base
-
-## Périmètre V1
-
-- vitrine digitale des commerces
-- catalogue produits consultable publiquement
-- recherche et filtres
-- contact direct via WhatsApp
-- interface d’administration minimale
-
+- `apps/web/app` : page et layout de départ
+- `apps/api/src` : bootstrap et healthcheck
+- `apps/*/src/config` : accès env typé

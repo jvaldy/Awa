@@ -1,0 +1,20 @@
+{
+  "name": "awa",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "npm run dev --workspace @awa/web",
+    "dev:api": "npm run start:dev --workspace @awa/api",
+    "build:web": "npm run build --workspace @awa/web",
+    "build:api": "npm run build --workspace @awa/api",
+    "build": "npm run build:web && npm run build:api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "@types/node": "^22.13.10",
+    "typescript": "^5.8.2"
+  }
+}

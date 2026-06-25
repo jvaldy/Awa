@@ -1,0 +1,59 @@
+Docker
+docker compose -f infra/docker-compose.yml up --build
+Lance et reconstruit toute la stack locale.
+
+docker compose -f infra/docker-compose.yml down
+Arrête tous les services lancés par Compose.
+
+docker compose -f infra/docker-compose.yml logs -f
+Suit les logs en temps réel pour le debug.
+
+docker compose -f infra/docker-compose.yml ps
+Montre quels conteneurs sont démarrés et leur état.
+
+
+NestJS
+npm run dev:api
+Lance l'API NestJS en mode développement.
+
+npm run build:api
+Compile l'API pour vérifier qu'elle passe en build.
+
+
+Next.js
+npm run dev:web
+Lance le frontend Next.js en mode développement.
+
+npm run build:web
+Compile le frontend pour vérifier qu'il passe en build.
+
+
+Redis
+docker compose -f infra/docker-compose.yml exec redis redis-cli
+Ouvre la console Redis pour tester le cache.
+
+redis-cli ping
+Vérifie rapidement que Redis répond.
+
+
+PostgreSQL
+docker compose -f infra/docker-compose.yml exec postgres psql -U awa -d awa
+Ouvre PostgreSQL pour exécuter des requêtes SQL.
+
+psql -h localhost -U awa -d awa
+Se connecte à PostgreSQL depuis la machine locale.
+
+
+CMD
+copy .env.example .env
+Crée le fichier d'environnement local.
+
+docker compose -f infra/docker-compose.yml logs -f
+Affiche les logs en direct.
+
+docker compose -f infra/docker-compose.yml exec api sh
+Ouvre un shell dans le conteneur API.
+
+npm run dev
+Lance frontend et API ensemble hors Docker.
+

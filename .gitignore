@@ -1,2 +1,14 @@
+node_modules/
+dist/
+coverage/
+.next/
+out/
+.turbo/
+.env
+.env.local
+.env.*.local
+!.env.example
+!.env.prod.example
 ~$*
 *.tmp
+

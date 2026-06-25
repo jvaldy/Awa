@@ -1,0 +1,6 @@
+export const securityConfig = {
+  jwtAccessSecret: process.env.JWT_ACCESS_SECRET ?? '',
+  jwtRefreshSecret: process.env.JWT_REFRESH_SECRET ?? '',
+  jwtAccessExpiresIn: process.env.JWT_ACCESS_EXPIRES_IN ?? '15m',
+  jwtRefreshExpiresIn: process.env.JWT_REFRESH_EXPIRES_IN ?? '30d',
+};

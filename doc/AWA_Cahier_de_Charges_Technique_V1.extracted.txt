@@ -1,0 +1,70 @@
+
+
+--- PAGE 1 ---
+Cahier de Charges Technique
+AWA Market — Version Site Web 1.0
+Document destiné à : Elsie Likwela (Développeuse - Computer Science)
+Aristarque Likwela — Kinshasa, RDC — 2025
+
+
+--- PAGE 2 ---
+1. Objectif technique
+Développer la Version 1 du site AWA Market, une plateforme permettant aux
+commerçants de créer une vitrine digitale...
+La V1 se concentre sur la présentation des produits et la mise en relation via WhatsApp.
+2. Modules côté Client
+ Page d’accueil : catégories, moteur de recherche, magasins récents.
+ Recherche : mot-clé + filtres (prix, commune, catégorie).
+ Fiche produit : prix, photo, disponibilité, bouton WhatsApp.
+ Vitrine magasin : informations, description, produits du magasin.
+3. Modules côté Commerçant
+ Inscription : nom du magasin, responsable, téléphone WhatsApp, commune, mot de
+passe.
+ Dashboard : gérer vitrine, produits, prix, stock.
+ Vitrine personnalisée : photo de couverture, logo, description.
+4. Modules côté Administrateur
+ Tableau de bord admin.
+ Validation / suspension des comptes commerçants.
+ Gestion des produits et catégories.
+ Statistiques basiques.
+5. Architecture technique
+Front-end : HTML/CSS/JS — Framework recommandé : Vue.js ou React.
+Back-end : Laravel ou Node.js.
+Base de données : MySQL.
+Sécurité : HTTPS, hash des mots de passe, validation des données.
+6. Structure Base de Données
+Tables principales :
+
+
+--- PAGE 3 ---
+users, shops, products, categories.
+7. Pages à développer
+Public : /accueil /recherche /produit/{id} /magasin/{id} /connexion /inscription
+Commerçant : /dashboard /dashboard/vitrine /dashboard/produits
+Admin : /admin/commercants /admin/produits /admin/categories
+8. Sécurité
+ Hash mots de passe.
+ Upload limité à 5 Mo.
+ Nettoyage des champs texte.
+ JWT pour authentification.
+ Rôles utilisateurs.
+9. Hébergement
+Hostinger ou DigitalOcean.
+Domaine recommandé : awamarket.cd
+SSL obligatoire.
+10. Priorités pour Elsie
+Étape 1 — Backend & DB
+Étape 2 — Dashboard commerçant
+Étape 3 — Interface client
+Étape 4 — Admin
+Étape 5 — Tests et optimisation
+11. Critères de validation
+ Création vitrine OK
+ Ajout produits OK
+ Recherche opérationnelle
+ Affichage magasin & produits OK
+
+
+--- PAGE 4 ---
+ WhatsApp fonctionne
+ Site fluide mobile
